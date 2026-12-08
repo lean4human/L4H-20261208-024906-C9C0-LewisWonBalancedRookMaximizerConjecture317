@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024906-C9C0-LewisWonBalancedRookMaximizerConjecture317",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, does there exist an admissible size $m$ for which $E(n,m)$ attains its global maximum over all admissible sizes and\n$$m_*<m<m_*+2?$$\nEquivalently, the required $m$ satisfies $E(n,j)\\le E(n,m)$ for every admissible size $j$, as well as both strict inequalities.",
+          "title": "Lewis–Won Conjecture 3.17 on maximizing the balanced rook-placement sum",
+          "value": "The conjectured interval restricts the search for a maximizing balanced block size of the rook-placement sum to integers in an interval of length two."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge3$，是否存在一个可行块长 $m$，使 $E(n,m)$ 在所有可行块长中达到全局最大值，且\n$$m_*<m<m_*+2?$$\n也就是说，所求的 $m$ 须满足对每个可行块长 $j$ 都有 $E(n,j)\\le E(n,m)$，并满足两个严格不等式。",
+          "title": "Lewis–Won 猜想 3.17：平衡块车摆放计数的最大值",
+          "value": "猜想把式 (3.1) 的最大值搜索限制在长度为二的区间内，只需考察其中的整数块长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "§3.4, Conjecture 3.17 (printed p. 22), Eq. (3.1) (p. 20), and the lower cutoff (p. 21)",
+        "path": "README.md",
+        "prior_credit": "Joel Brewster Lewis and Robert Won proposed the conjecture. TrureTuring’s LewisWonConjecture317Refutation.result gives a formal refutation at n = 3, where the unique admissible size equals the excluded lower endpoint.",
+        "revision": "e086c2cdca39ef06f80c657e90b0b1df513ef694",
+        "sha256": "8123b03f8bea6ba429735be7d08bd04839921c11699de92aed7b96b917e7bce2"
+      },
+      "state": "preparing",
+      "target_digest": "f817a9744f30262cf57bed33341752b907717cc8f44048da6f274fdfd4168d35"
+    }
+  }
 }
