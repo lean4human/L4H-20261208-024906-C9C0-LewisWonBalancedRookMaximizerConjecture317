@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Admissibility makes natural subtraction equal ordinary subtraction. At m=0 the sum is empty.",
+      "clause": "balanced-objective",
+      "conclusion": "The whole product S(m,k) times k raised to n−2m times k! is squared before summation.",
+      "definitions": "Finset.Icc includes both endpoints. Nat.stirlingSecond represents the second-kind Stirling number, and factorial is the third factor inside the square.",
+      "dependencies": "The frozen target imports Mathlib Log.Basic and Stirling. The separate disproof adapter uses the fixed TrureTuring result and type-checks against the actual frozen target.",
+      "hypotheses": "The objective is compared at admissible balanced sizes with 2*m ≤ n.",
+      "nonvacuity": "The sole summand at n=3 and m=1 equals one.",
+      "quantifiers": "Sum over every integer k from 1 through m at fixed n and m.",
+      "scope_and_credit": "Lewis and Won, arXiv:2609.03081v1, §3.4, Eq. (3.1), p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both logarithms are log 2 at x=1. Their ratio is at least 1 throughout x≥1, so n must be at least 3.",
+      "clause": "lower-cutoff",
+      "conclusion": "The condition identifies the unique lower threshold m_* in the domain given on p. 21.",
+      "definitions": "Real.log is the natural logarithm. The natural n is cast to ℝ in the equality.",
+      "dependencies": "The frozen target imports Mathlib Log.Basic and Stirling. The separate disproof adapter uses the fixed TrureTuring result and type-checks against the actual frozen target.",
+      "hypotheses": "The real variable obeys x≥1. Hence 1+1/x is greater than 1 and the logarithm in the denominator is positive.",
+      "nonvacuity": "At n=3 the threshold exists and is uniquely x=1.",
+      "quantifiers": "For every natural n≥3 and real x satisfying the lower-cutoff predicate.",
+      "scope_and_credit": "Lewis and Won, proof of Proposition 3.16, p. 21, and its use in Conjecture 3.17, p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing size zero gives score zero. Size one is admissible and has score one for every n≥3, so the maximizing set is identical.",
+      "clause": "admissible-comparison",
+      "conclusion": "The chosen admissible size attains the global maximum over admissible sizes.",
+      "definitions": "A balanced size uses two equal blocks and leaves n−2m positions. The maximizing comparison is E(n,j) ≤ E(n,m).",
+      "dependencies": "The frozen target imports Mathlib Log.Basic and Stirling. The separate disproof adapter uses the fixed TrureTuring result and type-checks against the actual frozen target.",
+      "hypotheses": "The witnesses and competitors are positive integers with 2m≤n and 2j≤n respectively.",
+      "nonvacuity": "At n=3 admissibility forces m=1, and that size is a global maximizer.",
+      "quantifiers": "There exists a natural m and the comparison ranges over every natural j with the same size constraints.",
+      "scope_and_credit": "Lewis and Won, the size bounds of Proposition 3.16 and its balanced Eq. (3.1), p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=3, m=1 makes the lower bound read 1<1. The next size 2 violates 2m≤3. A weak lower endpoint would admit size 1 at n=3.",
+      "clause": "strict-interval",
+      "conclusion": "The strict lower and upper comparisons jointly express membership in the open interval (x,x+2).",
+      "definitions": "The real casts of m are compared to x and x+2, where x satisfies the lower-cutoff predicate.",
+      "dependencies": "The frozen target imports Mathlib Log.Basic and Stirling. The separate disproof adapter uses the fixed TrureTuring result and type-checks against the actual frozen target.",
+      "hypotheses": "The same m satisfies both feasibility and global maximality.",
+      "nonvacuity": "The cutoff is realized at n=3 and x=1, and the objective has an actual maximizer there.",
+      "quantifiers": "For every n≥3 and its real lower threshold there exists a globally maximizing admissible m in the stated interval.",
+      "scope_and_credit": "Lewis and Won, Conjecture 3.17, p. 22. TrureTuring later supplied the pinned formal refutation at n=3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3618f5910885480380e1b7e9a2aef5ae8796af0a5082c36f3ce9e3c6b21e6cf3",
+  "repository": "lean4human/L4H-20261208-024906-C9C0-LewisWonBalancedRookMaximizerConjecture317",
+  "reviewer_operation": "site-review-z1fZnRM8StXUwnz29DJeYZkdNGZsFaDKJXRF2ryrysc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 3.4, Eq. (3.1) on p. 20, the lower threshold on p. 21 and Conjecture 3.17 on p. 22 specify a complete independent conjecture. The two translations match the exact frozen Lean proposition and the pinned TrureTuring claim. Lewis and Won receive proposer credit for the original conjecture. TrureTuring receives separate credit for the later size-three Lean refutation.",
+  "source_digest": "8123b03f8bea6ba429735be7d08bd04839921c11699de92aed7b96b917e7bce2",
+  "target_id": "proposition"
+}

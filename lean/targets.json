@@ -24,6 +24,30 @@
           "value": "猜想把式 (3.1) 的最大值搜索限制在长度为二的区间内，只需考察其中的整数块长。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=3 minimum size is included. At that size the comparison with m+1 would use infeasible size 2. With a weak left endpoint, m=1 still meets the strict upper bound 3 at n=3.",
+        "correspondence": {
+          "conclusion": "Some admissible global maximizer lies strictly between the lower threshold and that threshold plus two.",
+          "correspondence": "The English and Chinese statements give the same existential reading. The Lean finite-sum value, natural exponent on the feasible domain, real threshold, universal score comparison, and both strict endpoints match the source.",
+          "definitions": "Page 20 defines the objective as the finite sum of the squared product of a second-kind Stirling number, a power, and a factorial. Page 21 defines the real lower cutoff on x≥1 for each n≥3.",
+          "hypotheses": "The instance size is an integer n≥3 in the given cutoff domain. Candidate and comparison sizes are positive integers with twice the size at most n.",
+          "reviewer": "site-review-z1fZnRM8StXUwnz29DJeYZkdNGZsFaDKJXRF2ryrysc",
+          "scope": "The target records the standalone affirmative claim of Conjecture 3.17 on the domain defined on p. 21. Corollary 3.18 is a separate lower bound. The restricted conjecture for n≥4 and the general weak lower endpoint remain outside the pinned result.",
+          "source_statement": "Lewis and Won, arXiv:2609.03081v1, §3.4, p. 22, Conjecture 3.17 says that for a fixed positive integer n the maximum in Eq. (3.1) is attained when m is in (m_*, m_*+2)."
+        },
+        "dependencies": "The frozen target imports Mathlib Log.Basic and Stirling. The separate disproof adapter uses the fixed TrureTuring result and type-checks against the actual frozen target.",
+        "domains": "The text says positive integer n, and p. 21 defines this lower cutoff for n≥3 with x≥1. For x≥1 the right side of the threshold equation is at least 3. The feasible sets are unchanged in their maximizers by dropping the zero-size, zero-score case.",
+        "evidence": {
+          "audit_sha256": "24f88bb6cdd7d2ba7509c07c4b1d0a913b2b1fb951c0d8dbff660295037e2a9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3618f5910885480380e1b7e9a2aef5ae8796af0a5082c36f3ce9e3c6b21e6cf3"
+        },
+        "nonvacuity": "At n=3, x=1 satisfies the threshold equation because both logs equal log 2>0. The unique admissible m=1 has score 1. The required strict lower inequality is impossible.",
+        "preparer": "site-publication-e086c2cdca39ef06f80c657e90b0b1df513ef694",
+        "reviewer": "site-review-z1fZnRM8StXUwnz29DJeYZkdNGZsFaDKJXRF2ryrysc",
+        "source_sha256": "8123b03f8bea6ba429735be7d08bd04839921c11699de92aed7b96b917e7bce2",
+        "target_digest": "f817a9744f30262cf57bed33341752b907717cc8f44048da6f274fdfd4168d35"
+      },
       "source": {
         "authors": [
           "Joel Brewster Lewis",
@@ -35,7 +59,7 @@
         "revision": "e086c2cdca39ef06f80c657e90b0b1df513ef694",
         "sha256": "8123b03f8bea6ba429735be7d08bd04839921c11699de92aed7b96b917e7bce2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f817a9744f30262cf57bed33341752b907717cc8f44048da6f274fdfd4168d35"
     }
   }
